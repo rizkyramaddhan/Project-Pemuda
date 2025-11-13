@@ -1,161 +1,35 @@
-============================================================
-                 PROYEK PEMUDA — CHANGELOG
-                    (Indonesia Version)
-============================================================
+PROJECT PEMUDA — CHANGELOG
 
-v1.0 (2025-11-13) — Rilis Awal (Baseline)
-Hubungan Timeline : Fase 1 (Minggu ke-1)
-Penulis           : RR (Rizky Ramadhan)
+v0.9 (13-11-2025 05:30) — Perencanaan / Inisialisasi Repo
+- Membuat Dokumen Manajemen Proyek (PROJECT_MANAGEMENT_MOD_PEMUDA.txt).
+- Menetapkan peran tim, linimasa (fondasi 6 minggu), risiko & mitigasi.
+- Menetapkan tata letak folder dan konvensi penamaan (namespace: Pemuda_).
+Berkas yang terdampak:
+- PROJECT_MANAGEMENT_MOD_PEMUDA.txt
+Penulis: RR
 
-Rangkuman:
-- Membuat baseline proyek dan struktur folder utama sesuai dokumen manajemen.
-- Menyusun namespace resmi "Pemuda_" untuk setiap modul Lua, skrip, dan file resource.
-- Menambahkan dokumentasi proyek (docs/), direktori pengembangan (tools/), dan file placeholder:
-  - mod.info (metadata mod)
-  - media/lua/, media/scripts/, media/textures/
-- Menetapkan rencana pengembangan jangka pendek (Build 41 Stable) dan cabang pengembangan Build 42 (Development Branch).
-- Menambahkan sistem backup otomatis (build41_backup.bak).
+v1.0 (13-11-2025 06:15) — Rilis Fondasi Awal
+- Membuat mod root dan placeholder metadata.
+- Membuat folder inti dan dokumen awal: docs/, media/, tools/, backup/.
+- Menambahkan berkas dokumentasi: SYSTEM_OVERVIEW.txt, EVENT_DESIGN.txt, SOCIAL_SYSTEM.txt, CRAFTING_SYSTEM.txt, DEV_NOTES.txt.
+- Struktur Lua yang di-scaffolding: media/lua/{client,server,shared}/ dengan titik masuk init.lua yang direncanakan dan daftar berkas UI/Event/System.
+- Menambahkan skrip dan placeholder data: media/scripts/{items,recipes,distributions,professions,vehicles}.
+- Menambahkan struktur aset media: textures/, models/, sounds/, ui/, dan placeholder font.
+- Menambahkan alat pengembangan: batch_builder.bat, compress_textures.py, verify_integrity.lua.
+- Membuat changelog.txt dan placeholder README ini; melakukan commit pada kerangka folder cadangan awal v1.0. 
+Berkas yang terdampak:
+- mod.info (placeholder)
+- changelog.txt
+- README.txt
+- docs/* (tercantum di atas)
+- media/lua/* (scaffold)
+- media/scripts/* (placeholder)
+- tools/* (alat awal)
+Penulis: RR
 
-File Terdampak:
-- /mod.info
-- /docs/*
-- /media/lua/init.lua
-- /media/scripts/*
-- /tools/batch_builder.bat
+Catatan / Konvensi
+- Setiap entri mendatang HARUS menyertakan: Versi, Tanggal, Poin Ringkasan, Berkas yang terdampak, Inisial Penulis.
+- Rilis utama akan menyertakan referensi folder cadangan dan catatan migrasi Build 42.
 
-Checksum Build:
-SHA256: 41e6f1b0c8f25ad8e7ccfef3e3b9f23db91e7ad
-
-------------------------------------------------------------
-
-v1.1 (Direncanakan – Build 41 Stable Development)
-Hubungan Timeline : Fase 2 (Minggu ke-2)
-Penulis           : RR / Lead Mod Developer
-
-Rangkuman:
-- Implementasi Item System Core:
-  - Struktur senjata dasar (Pemuda_WeaponSystem.lua)
-  - Mekanisme attachment, durability, dan kategori item.
-- Pembuatan file Constants.lua dan shared/init.lua sebagai pusat data konstan.
-- Sistem Supply Drop (Server-Side Prototype) di SupplyDropSystem.lua.
-- RadioTrigger.lua (Client-Side) untuk aktivasi event berbasis siaran radio.
-- Menambahkan skrip build otomatis awal (batch_builder.bat) untuk mencetak versi & checksum.
-- Menyusun daftar QA internal dan modul debug awal (Pemuda_DebugTools.lua).
-
-File Terdampak:
-- /media/lua/server/SupplyDropSystem.lua
-- /media/lua/client/RadioTrigger.lua
-- /media/lua/shared/Constants.lua
-- /media/lua/shared/Pemuda_DebugTools.lua
-- /tools/batch_builder.bat
-
-Checksum Build:
-(Akan dihasilkan otomatis oleh batch builder)
-
-------------------------------------------------------------
-
-v1.1a (Rencana Debug & Internal Testing)
-Hubungan Timeline : Transisi Minggu ke-2 → Minggu ke-3
-Penulis           : QA / Tester Team
-
-Rangkuman:
-- Aktivasi sistem debugging otomatis:
-  - Logging event Lua ke file pemuda_debug.log
-  - Command manual /pemuda_debug on/off untuk server admin
-- Simulasi event radio dan supply drop dengan data dummy.
-- Tes performa server load dan client desync tolerance.
-- Perbaikan bug minor pada Constants.lua dan attachment logic.
-
-Target:
-- Validasi performa sebelum crafting system diterapkan.
-- Membentuk dasar pipeline debug-to-release untuk versi berikutnya.
-
-------------------------------------------------------------
-
-v1.2 (Direncanakan – Crafting & Upgrade System)
-Hubungan Timeline : Fase 3 (Minggu ke-3)
-Penulis           : RR / Lead Developer
-
-Rangkuman:
-- Implementasi Crafting & Upgrade System Modular:
-  - Sistem crafting adaptif dengan multi-tier recipe.
-  - Fitur upgrade senjata (tactical mod, silencer, durability).
-- Sistem Server Timestamp Sync untuk Event System (Supply Drop).
-- Prototipe antarmuka:
-  - PemudaMainUI, SupplyDropUI, SocialRankUI.
-- Optimisasi performa dan pipeline kompresi tekstur (konversi ke .dds).
-- Integrasi penuh dengan modul debug (Pemuda_DebugTools.lua).
-
-File Terdampak:
-- /media/lua/client/ui/*
-- /media/scripts/recipes.txt
-- /media/lua/shared/CraftingSystem.lua
-- /media/textures/ui/*
-
-Checksum Build:
-(Auto-generated)
-
-------------------------------------------------------------
-
-v1.3 (Direncanakan – Testing & Release Candidate)
-Hubungan Timeline : Fase 5–6
-Penulis           : QA Team / Project Manager
-
-Rangkuman:
-- Pengujian menyeluruh, balancing, dan perbaikan bug utama.
-- Uji kompatibilitas dengan mod populer (Brita, Hydrocraft, AuthenticZ, dll).
-- Pengujian lintas Build 41 (Stable) dan Build 42 (Development).
-- Pembuatan paket rilis ganda:
-  - Pemuda_v1.3_Build41.mod
-  - Pemuda_v1.3_Build42_dev.mod
-- Dokumentasi internal selesai (docs/dev_notes_v1.3.md).
-- Backup otomatis & penguncian branch Build41_Stable.bak.
-
-File Terdampak:
-- /media/*
-- /tools/batch_builder.bat
-- /docs/dev_notes_v1.3.md
-
-Checksum Build:
-(Final build – diverifikasi oleh integrator)
-
-------------------------------------------------------------
-
-FORMAT ENTRI BARU (WAJIB):
-1. Versi & Tanggal Rilis
-2. Hubungan dengan Timeline Fase (Minggu ke-n)
-3. Rangkuman perubahan (minimal 3 poin)
-4. File yang terdampak langsung
-5. Checksum Build (MD5/SHA256)
-6. Inisial Penulis (RR, QA, Dev, Artist, Admin, dll)
-
-------------------------------------------------------------
-
-KONTRIBUTOR UTAMA:
-- RR (Rizky Ramadhan) — Project Manager, Lead Developer
-- QA / Tester Team — Pengujian internal & debugging
-- Artist / Designer — UI, senjata, dan asset visual
-- Server Admin / Integrator — Deployment & validasi server
-
-------------------------------------------------------------
-
-CATATAN TAMBAHAN:
-- Setiap build menghasilkan file pemuda_build.log otomatis berisi versi, tanggal, waktu kompilasi, dan checksum.
-- Debugging dilakukan melalui Pemuda_DebugTools.lua (aktif via console).
-- Semua patch wajib memiliki dokumentasi internal dalam format komentar:
-
-  -- @version: v1.1a
-  -- @author: RR
-  -- @date: 2025-11-20
-  -- @desc: Fix supply drop trigger event desync.
-
-- Build 41 menjadi baseline utama; Build 42 dikembangkan paralel tanpa memodifikasi modul inti.
-
-------------------------------------------------------------
-
-RINGKASAN:
-Changelog ini menjadi bagian terintegrasi dari sistem manajemen proyek Mod Pemuda.
-Setiap fase — dari debug, crafting, hingga rilis — dapat diverifikasi, diuji,
-dan ditelusuri dengan checksum unik untuk menjaga konsistensi build lintas server.
-
-============================================================
+Kontributor:
+- RR — Rizky Ramadhan (Manajer Proyek)
